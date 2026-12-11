@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For an undersized palette the hypotheses fail. List size one and repeated entries are admissible.",
+      "clause": "uniform-indexed-family",
+      "conclusion": "The inequality applies independently to each family satisfying all three premises.",
+      "definitions": "A finite indexing set can be enumerated as list positions. Each entry is a finite subset of the chosen color palette.",
+      "dependencies": "Finite palettes, list membership, finite-set cardinality, and natural-number order supply the encoding.",
+      "hypotheses": "The premises enforce positive size, a nonempty family, and exact cardinality of every indexed set.",
+      "nonvacuity": "For any positive size, a one-entry list consisting of the entire palette of that size is admissible.",
+      "quantifiers": "Every palette size, every positive list size, and every qualifying finite list family are universally quantified.",
+      "scope_and_credit": "The quantified domain is the one stated by the five authors in Conjecture 8.2 on page 36.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated entries preserve the hitting predicate and contribute separately to the family count. The empty candidate misses any entry.",
+      "clause": "indices-and-minimal-hitting-sets",
+      "conclusion": "The filtered sets are precisely the inclusion-minimal hitting sets. An unused color could be removed, which would contradict minimality.",
+      "definitions": "The powerset filters for sets meeting every entry whose only hitting subset is the set itself. The list retains all positions.",
+      "dependencies": "Finite-set intersection and subset, powerset enumeration, filtering, and classical decidability encode these definitions.",
+      "hypotheses": "Each entry contains a color. Relabeling the finite union embeds each admissible family in a finite palette.",
+      "nonvacuity": "The full palette meets all entries, and its finite powerset therefore contains an inclusion-minimal hitting set.",
+      "quantifiers": "The hitting predicate checks every list entry, and minimality checks every subset of each proposed hitting set.",
+      "scope_and_credit": "The authors define indexed families and inclusion-minimal hitting sets on page 2 and identify the color union on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At least one nonempty list must be met, so the hitting number is positive. A one-entry family has hitting number one.",
+      "clause": "minimum-hitting-cardinality",
+      "conclusion": "The Lean hitting number equals the minimum cardinality of the source’s inclusion-minimal hitting sets.",
+      "definitions": "The natural-number infimum of the inhabited set of sizes is its least element, which gives the hitting number.",
+      "dependencies": "The filtered powerset supplies the candidates, and natural-number infimum selects their least cardinality.",
+      "hypotheses": "Each list is nonempty, so a hitting set exists, and finite inclusion reduction supplies a minimal hitting set.",
+      "nonvacuity": "The finite powerset contains a minimal hitting set, so the set of cardinalities has a witness for the natural-number infimum.",
+      "quantifiers": "A natural number is a candidate size exactly when some filtered hitting set has that cardinality.",
+      "scope_and_credit": "The minimum defining the hitting number appears on page 2 of the five-author paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the hitting number equals the list length, the deficit is zero. Each occurrence of a repeated set contributes its own position.",
+      "clause": "deficit",
+      "conclusion": "A minimal hitting subset of the selection bounds the hitting number by the length, so natural subtraction gives the source deficit.",
+      "definitions": "The deficit is the number of list positions minus the least hitting size. Length counts repeat entries.",
+      "dependencies": "The cardinality bound from one selection per index ensures that ordinary subtraction agrees with natural-number subtraction.",
+      "hypotheses": "Each entry has a selectable color. Selecting one per position produces a hitting set of at most the number of positions.",
+      "nonvacuity": "One singleton list has deficit zero. A two-entry family repeating that singleton has deficit one.",
+      "quantifiers": "The exponent is computed for every admitted indexed family from the same list whose entries define the hitting predicate.",
+      "scope_and_credit": "Page 2 defines deficit with multiplicity and Conjecture 8.2 on page 36 uses it throughout its full range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For list size one each summand is one. The sum ranges over distinct sets even when the indexed family has repeated entries.",
+      "clause": "weight",
+      "conclusion": "The finite real sum in Lean is the source weight with the prescribed list-size base.",
+      "definitions": "Each term is the real inverse of the common list size raised to the cardinality of the hitting set, giving the stated negative power.",
+      "dependencies": "Finite-set summation and real exponentiation by a natural number followed by inversion implement the weight.",
+      "hypotheses": "The common list size is positive, so its real cast is nonzero and its inverse powers have the required meaning.",
+      "nonvacuity": "Every admissible family has a minimal hitting set, whose positive weight supplies a term of the sum.",
+      "quantifiers": "The finite sum has one term for every inclusion-minimal hitting set of the given indexed family.",
+      "scope_and_credit": "Page 2 of the original paper defines this weight and specifies its normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero deficit gives lower bound one. The weak inequality permits equality, including for a one-entry family.",
+      "clause": "real-lower-bound",
+      "conclusion": "The lower bound is on the left of Lean’s less-than-or-equal relation, which expresses the source weight greater-than-or-equal relation.",
+      "definitions": "The base is one minus the real exponential at minus one, and the exponent is the natural-number deficit of the family.",
+      "dependencies": "Real exponential, natural powers of reals, and real order supply the operations in the final comparison.",
+      "hypotheses": "The comparison uses the same nonempty uniform indexed family for the weight, length, and hitting number.",
+      "nonvacuity": "The single-entry one-color family has unit weight and deficit zero and attains the lower bound.",
+      "quantifiers": "The comparison is required for every family under the universal binders and the three explicit hypotheses.",
+      "scope_and_credit": "The exact inequality is Conjecture 8.2 on page 36 with the base fixed on page 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d3054daafb39b5dc189a053935f6d042dbb2d94c6bf89abd40b8d927d8a85d7c",
+  "repository": "lean4human/L4H-20261211-011815-4C63-AllaganExtremalWeight",
+  "reviewer_operation": "site-review-tgx8weJ7JTZ00lxsKsoA0VIjGkaOkFxV5oKYgsHqAlg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript gives the full domain and inequality of Conjecture 8.2 on page 36, the constant from page 1, and the indexed-family definitions from page 2. The clauses track the hypotheses, index multiplicity, hitting sets, inclusion minimality, hitting number, deficit, weight, and lower bound into Lean. Finite-palette relabeling and deletion of unused colors give exactly the same minimal hitting sets. Selecting one color per index bounds the hitting number by the index count, so natural-number subtraction preserves the deficit throughout the admissible domain. The adjacent adjunction conjecture has its own source and target.",
+  "source_digest": "abdb0a425585993cb05bb97d037243d29b4646518005f5740ff5d9008f80aa97",
+  "target_id": "proposition"
+}
