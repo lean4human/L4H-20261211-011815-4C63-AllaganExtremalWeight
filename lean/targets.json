@@ -24,6 +24,30 @@
           "value": "这个权重下界一旦成立，就能确定完全二部图所有归一化选择数阈值的极限。猜想由亏量给出适用于所有有限一致族的最佳常数。"
         }
       },
+      "review": {
+        "boundary_cases": "An undersized palette admits no family satisfying the hypotheses. List size one and deficit zero are included. A zero deficit gives a proposed lower bound of one.",
+        "correspondence": {
+          "conclusion": "The weight is at least the power whose base is one minus the reciprocal of Euler’s number and whose natural-number exponent is the deficit.",
+          "correspondence": "List length preserves repetitions. Deleting an unused color preserves the hitting property, so every inclusion-minimal hit lies in the color union. Selecting one color per entry gives a hit of at most the index count, making natural-number subtraction exact.",
+          "definitions": "Pages 1 and 2 give the exponential base, inclusion-minimal hitting sets, hitting number as minimum cardinality, deficit as index count minus hitting number, and weight as the sum of inverse list-size powers.",
+          "hypotheses": "Lean requires a positive list size, a nonempty list of finite color sets, and that exact cardinality at every index. Any admissible finite family can be relabeled into a finite palette.",
+          "reviewer": "site-review-tgx8weJ7JTZ00lxsKsoA0VIjGkaOkFxV5oKYgsHqAlg",
+          "scope": "The target states the original absolute lower bound on one family for all deficits. The equivalent limit formulation on page 36 and the partial results on pages 22 to 23 and 30 to 31 account for the known relationships.",
+          "source_statement": "Section 8, Conjecture 8.2 on page 36 of arXiv 2612.00371v1 quantifies over every positive integer list size and every nonempty finite uniform indexed family."
+        },
+        "dependencies": "The target imports Mathlib for finite sets, list membership, natural-number infimum, real inverses and powers, finite sums, and real exponential.",
+        "domains": "Palette sizes, list sizes, cardinalities, and deficits are natural numbers. The lists and candidate hitting sets are finite subsets of a finite palette. The base and weight are real.",
+        "evidence": {
+          "audit_sha256": "fecb824740d9dd28db4beb124f243a7d9c2495874cacde4274aff0eb2ef6df52",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3054daafb39b5dc189a053935f6d042dbb2d94c6bf89abd40b8d927d8a85d7c"
+        },
+        "nonvacuity": "The one-entry family containing the sole color of a one-color palette has one minimal hitting set, hitting number one, deficit zero, and weight one. For any admissible family the full palette hits each list and has a minimal hitting subset.",
+        "preparer": "site-publication-66cdd6b4fca04c16f4da5e7f3e915a713cb63044",
+        "reviewer": "site-review-tgx8weJ7JTZ00lxsKsoA0VIjGkaOkFxV5oKYgsHqAlg",
+        "source_sha256": "abdb0a425585993cb05bb97d037243d29b4646518005f5740ff5d9008f80aa97",
+        "target_digest": "d1a0f6259c8027f4d83b2707bcbe8fdc02e7287ab6bc367aa6441665676c206e"
+      },
       "source": {
         "authors": [
           "Julian Allagan",
@@ -38,7 +62,7 @@
         "revision": "66cdd6b4fca04c16f4da5e7f3e915a713cb63044",
         "sha256": "abdb0a425585993cb05bb97d037243d29b4646518005f5740ff5d9008f80aa97"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d1a0f6259c8027f4d83b2707bcbe8fdc02e7287ab6bc367aa6441665676c206e"
     }
   }
