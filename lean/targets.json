@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011815-4C63-AllaganExtremalWeight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $s\\ge 1$ and every nonempty finite $s$-uniform indexed family $\\mathcal A$, the weight satisfies $$W_s(\\mathcal A)\\ge p^{\\delta(\\mathcal A)},\\qquad p=1-e^{-1}.$$",
+          "title": "Extremal weight conjecture for uniform families",
+          "value": "The conjectured weight bound would identify every limiting normalized choice-number threshold for complete bipartite graphs. The deficit predicts the sharp constant across all finite uniform families."
+        },
+        "zh": {
+          "statement": "对每个整数 $s\\ge 1$ 和每个非空有限的 $s$-一致带指标族 $\\mathcal A$，其权重满足 $$W_s(\\mathcal A)\\ge p^{\\delta(\\mathcal A)},\\qquad p=1-e^{-1}.$$",
+          "title": "一致族的极值权重猜想",
+          "value": "这个权重下界一旦成立，就能确定完全二部图所有归一化选择数阈值的极限。猜想由亏量给出适用于所有有限一致族的最佳常数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Julian Allagan",
+          "Benkam Bobga Jr.",
+          "Kevin Pereyra",
+          "Fidele F. Ngwane",
+          "Shanzhen Gao"
+        ],
+        "locator": "Section 8, Conjecture 8.2, page 36",
+        "path": "README.md",
+        "prior_credit": "Julian Allagan, Benkam Bobga Jr., Kevin Pereyra, Fidele F. Ngwane, and Shanzhen Gao stated the conjecture and established the limit characterization and the variational reduction at deficit two in the same paper.",
+        "revision": "66cdd6b4fca04c16f4da5e7f3e915a713cb63044",
+        "sha256": "abdb0a425585993cb05bb97d037243d29b4646518005f5740ff5d9008f80aa97"
+      },
+      "state": "preparing",
+      "target_digest": "d1a0f6259c8027f4d83b2707bcbe8fdc02e7287ab6bc367aa6441665676c206e"
+    }
+  }
 }
